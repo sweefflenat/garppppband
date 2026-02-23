@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottoms Up! Band Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: white; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [view, setView] = useState('dashboard');
+
+            return (
+                <div className="max-w-md mx-auto min-h-screen flex flex-col pb-20">
+                    {/* Header */}
+                    <header className="p-6 pt-8">
+                        <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
+                            Bottoms Up!
+                        </h1>
+                        <p className="text-slate-400 text-sm">Band Management Portal</p>
+                    </header>
+
+                    {/* Main Content */}
+                    <main className="flex-grow p-6">
+                        {view === 'dashboard' && <Dashboard />}
+                        {view === 'expenses' && <Expenses />}
+                    </main>
+
+                    {/* Navigation Bar */}
+                    <nav className="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-4 flex justify-around">
+                        <NavButton icon="layout-dashboard" label="Home" active={view === 'dashboard'} onClick={() => setView('dashboard')} />
+                        <NavButton icon="music" label="Setlist" />
+                        <NavButton icon="dollar-sign" label="Expenses" active={view === 'expenses'} onClick={() => setView('expenses')} />
+                        <NavButton icon="calendar" label="Practice" />
+                    </nav>
+                </div>
+            );
+        }
+
+        function Dashboard() {
+            return (
+                <div className="space-y-6">
+                    <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h2 className="text-lg font-semibold mb-2 text-yellow-500">Next Gig</h2>
+                        <p className="text-2xl font-bold">The Wanch, Wan Chai</p>
+                        <p className="text-slate-400">Nov 15, 2026 • 9:00 PM</p>
+                    </div>
+                </div>
+            );
+        }
+
+        function Expenses() {
+            const [items, setItems] = useState([
+                { id: 1, desc: 'Studio Rental', amount: 450, date: '2026-02-20' },
+                { id: 2, desc: 'New Strings', amount: 120, date: '2026-02-18' }
+            ]);
+
+            return (
+                <div className="space-y-4">
+                    <h2 className="text-xl font-bold">Band Expenses</h2>
+                    {items.map(item => (
+                        <div key={item.id} className="flex justify-between items-center bg-slate-800 p-4 rounded-xl">
+                            <div>
+                                <p className="font-medium">{item.desc}</p>
+                                <p className="text-xs text-slate-500">{item.date}</p>
+                            </div>
+                            <p className="text-orange-400 font-bold">HK${item.amount}</p>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        function NavButton({ icon, label, active, onClick }) {
+            useEffect(() => { lucide.createIcons(); }, [active]);
+            return (
+                <button onClick={onClick} className={`flex flex-col items-center gap-1 ${active ? 'text-yellow-500' : 'text-slate-500'}`}>
+                    <i data-lucide={icon} className="w-6 h-6"></i>
+                    <span className="text-[10px] font-semibold">{label}</span>
+                </button>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
